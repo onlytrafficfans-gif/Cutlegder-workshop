@@ -1,0 +1,16 @@
+{
+  "name": "DailyObjective",
+  "type": "object",
+  "properties": {
+    "text": { "type": "string" },
+    "completed": { "type": "boolean", "default": false },
+    "date": { "type": "string", "format": "date" }
+  },
+  "required": ["text", "completed"],
+  "rls": {
+    "create": { "$or": [{ "user_condition": { "role": "admin" } }, { "user_condition": { "role": "user" } }] },
+    "read": { "$or": [{ "created_by": "{{user.email}}" }, { "user_condition": { "role": "admin" } }] },
+    "update": { "$or": [{ "created_by": "{{user.email}}" }, { "user_condition": { "role": "admin" } }] },
+    "delete": { "$or": [{ "created_by": "{{user.email}}" }, { "user_condition": { "role": "admin" } }] }
+  }
+}
